@@ -2713,10 +2713,10 @@ function renderDemoSections(sections, dividers) {
 
 function renderDemoThumb(kind) {
   if (kind === "bot") {
-    return `<img src="assets/mr-bot-avatar.png" alt="" width="64" height="64" class="float-right ml-3 mb-2 w-14 h-14 sm:w-16 sm:h-16 rounded-lg bg-white object-cover" />`;
+    return `<img src="image.png" alt="" width="64" height="64" class="float-right ml-3 mb-2 w-14 h-14 sm:w-16 sm:h-16 rounded-lg bg-white object-cover" />`;
   }
   if (kind === "server") {
-    return `<div class="float-right ml-3 mb-2 w-14 h-14 sm:w-16 sm:h-16 rounded-lg bg-nyc-forest flex items-center justify-center p-2" aria-hidden="true"><img src="assets/nyc-logo.webp" alt="" width="56" height="38" class="w-full h-auto" /></div>`;
+    return `<div class="float-right ml-3 mb-2 w-14 h-14 sm:w-16 sm:h-16 rounded-lg bg-nyc-forest flex items-center justify-center p-2" aria-hidden="true"><img src="nyc-logo.webp" alt="" width="56" height="38" class="w-full h-auto" /></div>`;
   }
   return "";
 }
@@ -2751,7 +2751,7 @@ function renderDemoSuggest(sug, typed) {
     <div class="max-h-[220px] overflow-y-auto pb-1.5">
       ${matches.map((o, i) => `
         <div class="flex items-center gap-3 mx-1.5 px-2 py-1.5 rounded-md ${i === 0 ? "bg-white/10" : ""}">
-          <img src="assets/mr-bot-avatar.png" alt="" width="28" height="28" class="w-7 h-7 rounded-full bg-white object-cover shrink-0" />
+          <img src="image.png" alt="" width="28" height="28" class="w-7 h-7 rounded-full bg-white object-cover shrink-0" />
           <div class="min-w-0 flex-1">
             <div class="text-xs sm:text-sm font-semibold text-white truncate">${escapeHtml(o.name)}</div>
             <div class="text-[11px] text-nyc-cream/55 truncate">${escapeHtml(o.desc)}</div>
@@ -2897,7 +2897,7 @@ function playCommandDemo(cmdId) {
 
           const botHtml = `
             <div class="flex items-start gap-3 embed-pop">
-              <img src="assets/mr-bot-avatar.png" alt="Mr. Bot" width="32" height="32" class="w-8 h-8 rounded-full bg-white object-cover shrink-0 border border-nyc-lime" />
+              <img src="image.png" alt="Mr. Bot" width="32" height="32" class="w-8 h-8 rounded-full bg-white object-cover shrink-0 border border-nyc-lime" />
               <div class="flex-1 min-w-0">
                 <div class="flex items-center gap-2 text-xs mb-1.5">
                   <span class="font-bold text-white">Mr. Bot</span>
@@ -3955,7 +3955,7 @@ function buildStaffCardMarkup(m) {
       aria-label="Staff ID card for ${escapeHtml(m.name)}, ${escapeHtml(m.role)}. Press to flip.">
       <div class="sc-inner">
         <div class="sc-face sc-front">
-          <div class="sc-band"><div class="sc-slot"></div><img src="assets/nyc-logo.webp" alt="NYC" width="78" height="52" draggable="false" /></div>
+          <div class="sc-band"><div class="sc-slot"></div><img src="nyc-logo.webp" alt="NYC" width="78" height="52" draggable="false" /></div>
           <div class="sc-avatar" aria-hidden="true">${escapeHtml(staffInitials(m.name))}</div>
           <div class="sc-info">
             <div class="sc-name">${escapeHtml(m.name)}</div>
@@ -3967,7 +3967,7 @@ function buildStaffCardMarkup(m) {
         </div>
         <div class="sc-face sc-back">
           <div class="sc-slot"></div>
-          <img src="assets/nyc-logo.webp" alt="NYC" width="140" height="94" draggable="false" />
+          <img src="nyc-logo.webp" alt="NYC" width="140" height="94" draggable="false" />
           <div class="sc-rows">
             <div class="sc-row"><small>Discord</small><span>${escapeHtml(m.handle)}</span></div>
             ${sinceRow}
