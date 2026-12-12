@@ -3106,7 +3106,6 @@ const STAFF_REACH = {
 const STAFF_CARDS = [
   { id: "NYC-S-001", name: "Aayush",      handle: "@aayushchouhan24",   since: "", role: "Server Manager",             depts: ["executive"],            reach: STAFF_REACH.sm },
   { id: "NYC-S-002", name: "Archit",      handle: "@archit_.",          since: "", role: "Community Manager",          depts: ["executive"],            reach: STAFF_REACH.cm },
-  { id: "NYC-S-003", name: "Rishi",       handle: "@rishi_code",        since: "", role: "Community Manager",          depts: ["executive"],            reach: STAFF_REACH.cm },
   { id: "NYC-S-004", name: "Suryapratap", handle: "@valthrex",          since: "", role: "Moderator & Event Manager",  depts: ["moderation", "event"],  reach: STAFF_REACH.modEvt },
   { id: "NYC-S-005", name: "Valiant",     handle: "@valiant09",         since: "", role: "Moderator",                  depts: ["moderation"],           reach: STAFF_REACH.mod },
   { id: "NYC-S-006", name: "Aldros",      handle: "@aldros",            since: "", role: "Moderator",                  depts: ["moderation"],           reach: STAFF_REACH.mod },
@@ -3116,7 +3115,9 @@ const STAFF_CARDS = [
   { id: "NYC-S-010", name: "Bhavya",      handle: "@bhavya.001_",       since: "", role: "Mentor & Event Manager",     depts: ["mentorship", "event"],  reach: STAFF_REACH.mentorEvt },
   { id: "NYC-S-011", name: "hrst",        handle: "@pixel_411",         since: "", role: "Mentor",                     depts: ["mentorship"],           reach: STAFF_REACH.mentor },
   { id: "NYC-S-012", name: "Frinad",      handle: "@frinad.8555",       since: "", role: "Mentor",                     depts: ["mentorship"],           reach: STAFF_REACH.mentor },
-  { id: "NYC-S-013", name: "R4Ga",        handle: "@waddaphakk",        since: "", role: "Event Manager",              depts: ["event"],                reach: STAFF_REACH.event }
+  { id: "NYC-S-013", name: "R4Ga",        handle: "@waddaphakk",        since: "", role: "Event Manager",              depts: ["event"],                reach: STAFF_REACH.event },
+  // Last in the list = left of the front card (the carousel is a ring)
+  { id: "NYC-S-003", name: "Rishi",       handle: "@rishi_code",        since: "", role: "Community Manager",          depts: ["executive"],            reach: STAFF_REACH.cm }
 ];
 
 let staffFilter = "all";
