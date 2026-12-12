@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Security: Content-Security-Policy limits where scripts, styles, fonts and requests can come from -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://translate.googleapis.com; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Not Your College — Discord Server Guide</title>
+
+  <!-- Inline SVG Favicon matching the NYC Logo -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231D3B2A'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='24' fill='%23EBD400'%3ENYC%3C/text%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Plus Jakarta Sans, Instrument Serif, JetBrains Mono, Noto Sans Devanagari -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tailwind config + app logic (app starts on DOMContentLoaded) -->
+  <script src="script.js"></script>
+
+  <!-- Custom styles -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="font-sans antialiased selection:bg-nyc-lime selection:text-nyc-forest overflow-x-hidden">
+
+  <!-- LIVE TRANSLATION LOADING BANNER -->
+  <div id="translation-banner" class="hidden fixed top-0 inset-x-0 z-[70] bg-nyc-forest text-nyc-cream px-4 py-2.5 text-xs sm:text-sm font-medium shadow-lg border-b border-nyc-lime/30">
+    <div class="max-w-5xl mx-auto flex items-center justify-center gap-2.5">
+      <span class="w-3.5 h-3.5 rounded-full border-2 border-nyc-lime border-t-transparent animate-spin inline-block"></span>
+      <span id="translation-banner-text">Translating guide...</span>
+    </div>
+  </div>
+
+  <!-- ENTRY / SWITCHER LANGUAGE MODAL -->
+  <div id="lang-modal" class="hidden fixed inset-0 z-[60] modal-backdrop bg-nyc-forestDark/70 flex items-center justify-center p-4">
+    <div class="bg-nyc-cream border border-nyc-border rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl p-6 sm:p-8 space-y-6 relative">
+      <!-- Close button (shown only if a language was already chosen) -->
+      <button id="lang-modal-close" type="button" aria-label="Close" class="hidden absolute top-5 right-5 w-9 h-9 rounded-full bg-white border border-nyc-border text-nyc-muted hover:text-nyc-forest hover:border-nyc-forest flex items-center justify-center transition font-bold">✕</button>
+
+      <!-- Modal Header -->
+      <div class="text-center space-y-2.5">
+        <div class="inline-flex items-center justify-center px-4 py-2 rounded-2xl bg-nyc-forest shadow-md">
+          <span class="nyc-brand-logo h-8 flex items-center"></span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-nyc-forest tracking-tight" data-i18n="modal.title">
+          Choose your preferred language
+        </h2>
+        <p class="text-xs sm:text-sm text-nyc-muted max-w-md mx-auto" data-i18n="modal.subtitle">
+          Read the entire Not Your College Discord Server Guide in the language you're most comfortable with.
+        </p>
+      </div>
+
+      <!-- 3 Primary Instant Languages -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <button type="button" data-lang="en" class="lang-option-card group p-4 rounded-2xl bg-white border-2 border-nyc-border hover:border-nyc-forest text-left transition shadow-sm flex flex-col justify-between gap-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono font-bold px-2 py-0.5 rounded-md bg-nyc-soft text-nyc-forest">EN</span>
+            <span class="text-[10px] font-mono uppercase tracking-wider text-nyc-emerald font-semibold">Instant</span>
+          </div>
+          <div>
+            <div class="font-extrabold text-base text-nyc-forest group-hover:text-nyc-emerald transition">English</div>
+            <div class="text-xs text-nyc-muted">Standard server guide</div>
+          </div>
+        </button>
+
+        <button type="button" data-lang="hi" class="lang-option-card group p-4 rounded-2xl bg-white border-2 border-nyc-border hover:border-nyc-forest text-left transition shadow-sm flex flex-col justify-between gap-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono font-bold px-2 py-0.5 rounded-md bg-nyc-soft text-nyc-forest">हिं</span>
+            <span class="text-[10px] font-mono uppercase tracking-wider text-nyc-emerald font-semibold">Instant</span>
+          </div>
+          <div>
+            <div class="font-extrabold text-base text-nyc-forest group-hover:text-nyc-emerald transition">हिन्दी (Hindi)</div>
+            <div class="text-xs text-nyc-muted">संपूर्ण हिंदी गाइड</div>
+          </div>
+        </button>
+
+        <button type="button" data-lang="hinglish" class="lang-option-card group p-4 rounded-2xl bg-white border-2 border-nyc-border hover:border-nyc-forest text-left transition shadow-sm flex flex-col justify-between gap-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono font-bold px-2 py-0.5 rounded-md bg-nyc-soft text-nyc-forest">HI-EN</span>
+            <span class="text-[10px] font-mono uppercase tracking-wider text-nyc-emerald font-semibold">Instant</span>
+          </div>
+          <div>
+            <div class="font-extrabold text-base text-nyc-forest group-hover:text-nyc-emerald transition">Hinglish</div>
+            <div class="text-xs text-nyc-muted">Casual Indian student style</div>
+          </div>
+        </button>
+      </div>
+
+      <!-- Expandable Foreign Languages Picker -->
+      <div class="border-t border-nyc-border pt-4 space-y-3">
+        <button id="other-lang-toggle" type="button" class="w-full px-4 py-3 rounded-2xl bg-nyc-soft/80 hover:bg-nyc-soft border border-nyc-border flex items-center justify-between text-sm font-semibold text-nyc-forest transition">
+          <span class="flex items-center gap-2">
+            <span>🌍</span>
+            <span data-i18n="modal.otherBtn">Select another language (8 Foreign Languages)</span>
+          </span>
+          <span id="other-lang-chevron" class="text-xs transition-transform">▼</span>
+        </button>
+
+        <div id="other-lang-panel" class="hidden space-y-3 pt-1">
+          <!-- Search Foreign Languages -->
+          <div class="relative">
+            <input id="other-lang-search" type="text" placeholder="Search Spanish, French, Japanese, Korean..." class="w-full pl-9 pr-4 py-2.5 rounded-xl bg-white border border-nyc-border text-sm text-nyc-ink focus:outline-none focus:border-nyc-forest" />
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-nyc-muted text-sm">🔍</span>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-[11px] font-mono uppercase tracking-wider text-nyc-muted px-1">
+              <span data-i18n="modal.foreignHeading">Foreign Languages</span>
+              <span>Auto-translated</span>
+            </div>
+            <div id="foreign-langs-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD NAV (ported from React Bits <CardNav /> to plain JS + CSS) -->
+  <header class="sticky top-3 z-50 px-3 sm:px-6 pointer-events-none">
+    <div id="site-card-nav" class="card-nav"></div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-16 space-y-14">
+
+    <!-- HERO — first impression & hook -->
+    <section class="text-center space-y-6 pt-4">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-nyc-border shadow-sm text-xs font-medium text-nyc-muted">
+        <span class="w-2 h-2 rounded-full bg-nyc-emerald animate-pulse"></span>
+        <span data-i18n="hero.pill">Official Onboarding & Channel Directory • 15,000+ Members</span>
+      </div>
+
+      <div class="relative max-w-3xl mx-auto">
+        <!-- Decorative micro-badges matching NYC homepage -->
+        <span class="hidden md:inline-block absolute -top-5 left-6 px-2.5 py-1 rounded-lg bg-nyc-coral text-white text-[11px] font-bold shadow-md -rotate-3" data-i18n="hero.badgeYou">New Member</span>
+        <span class="hidden md:inline-block absolute -bottom-3 right-4 px-2.5 py-1 rounded-lg bg-nyc-emerald text-white text-[11px] font-bold shadow-md rotate-2" data-i18n="hero.badgeMentor">15k+ Builders</span>
+
+        <h1 class="text-4xl sm:text-6xl font-extrabold text-nyc-forest tracking-tight leading-[1.08]">
+          <span data-i18n="hero.titleTop">Navigate Not Your College</span><br />
+          <span class="font-serif italic font-normal text-nyc-forestLight" data-i18n="hero.titleBottom">like a builder from day one.</span>
+        </h1>
+      </div>
+
+      <p class="max-w-2xl mx-auto text-sm sm:text-base text-nyc-muted leading-relaxed" data-i18n="hero.subtitle">
+        Find out how to verify your account, pick your Tech Lab roles, explore all 39 channels across 9 categories, and master Mr. Bot commands in minutes.
+      </p>
+
+      <!-- Hero Action Buttons -->
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+        <a href="#onboarding" class="px-6 py-3 rounded-2xl bg-nyc-forest text-white hover:bg-nyc-forestLight font-bold text-sm shadow-md transition inline-flex items-center gap-2">
+          <span data-i18n="hero.ctaExplore">Explore What's Inside</span>
+          <span>↓</span>
+        </a>
+        <a href="#verify-walkthrough" class="px-6 py-3 rounded-2xl bg-white border border-nyc-border text-nyc-forest hover:border-nyc-forest font-bold text-sm shadow-sm transition inline-flex items-center gap-2">
+          <span data-i18n="hero.ctaVerify">How to Verify</span>
+          <span>↗</span>
+        </a>
+        <a href="https://notyourcollege.com/" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-2xl bg-nyc-lime text-nyc-forest hover:bg-nyc-yellow font-bold text-sm shadow-sm transition inline-flex items-center gap-2">
+          <span data-i18n="hero.ctaWebsite">Visit Website</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <a href="#about-discord" class="inline-block text-sm font-semibold text-nyc-forestLight underline decoration-nyc-lime decoration-2 underline-offset-4 hover:text-nyc-forest transition" data-i18n="hero.newToDiscord">New to Discord? Learn the basics first →</a>
+
+      <!-- Stats Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl mx-auto pt-4">
+        <div class="p-4 rounded-2xl bg-white border border-nyc-border shadow-sm">
+          <div class="text-2xl font-extrabold text-nyc-forest font-mono" data-count="15" data-suffix="k+">15k+</div>
+          <div class="text-xs text-nyc-muted mt-0.5" data-i18n="hero.statMembers">Community Members</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-white border border-nyc-border shadow-sm">
+          <div class="text-2xl font-extrabold text-nyc-forest font-mono" data-count="39">39</div>
+          <div class="text-xs text-nyc-muted mt-0.5" data-i18n="hero.statChannels">Active Channels</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-white border border-nyc-border shadow-sm">
+          <div class="text-2xl font-extrabold text-nyc-forest font-mono" data-count="6">6</div>
+          <div class="text-xs text-nyc-muted mt-0.5" data-i18n="hero.statTracks">Tech Lab Tracks</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-nyc-forest text-nyc-cream border border-nyc-forestLight shadow-sm">
+          <div class="text-2xl font-extrabold text-nyc-lime font-mono" data-count="90.8" data-decimals="1" data-suffix="k+">90.8k+</div>
+          <div class="text-xs text-nyc-cream/75 mt-0.5" data-i18n="hero.statSubs">YouTube Subscribers</div>
+        </div>
+      </div>
+
+      <!-- Scroll cue -->
+      <a href="#onboarding" class="scroll-cue inline-flex flex-col items-center gap-1 pt-2 text-xs font-mono uppercase tracking-widest text-nyc-muted hover:text-nyc-forest transition">
+        <span data-i18n="hero.scrollCue">Scroll to explore</span>
+        <span class="scroll-cue-arrow text-lg" aria-hidden="true">↓</span>
+      </a>
+    </section>
+
+    <!-- 2. START HERE — ONBOARDING CHECKLIST -->
+    <section id="onboarding" class="scroll-mt-24 space-y-6">
+      <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-nyc-lime/50 text-nyc-forest text-xs font-mono font-semibold uppercase tracking-wider mb-2" data-i18n="onboarding.badge">First 2 Minutes</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-nyc-forest tracking-tight">
+            <span data-i18n="onboarding.headingPrefix">Start Here</span>
+            <span class="font-serif italic font-normal text-nyc-forestLight" data-i18n="onboarding.headingAccent">quick-start checklist.</span>
+          </h2>
+        </div>
+        <div class="w-full sm:w-64 space-y-1.5">
+          <div class="flex items-center justify-between text-xs font-mono text-nyc-muted">
+            <span data-i18n="onboarding.progressLabel">Progress</span>
+            <span id="onboarding-progress-text" class="font-bold text-nyc-forest">0 / 4</span>
+          </div>
+          <div class="h-2.5 rounded-full bg-nyc-soft border border-nyc-border overflow-hidden">
+            <div id="onboarding-progress-bar" class="h-full bg-nyc-emerald rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="onboarding-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- 3. VERIFICATION WALKTHROUGH -->
+    <section id="verify-walkthrough" class="scroll-mt-24">
+      <div class="reveal bg-nyc-forest text-nyc-cream rounded-3xl p-6 sm:p-8 border border-nyc-forestLight shadow-xl space-y-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-nyc-lime/20 text-nyc-lime text-xs font-mono font-semibold uppercase tracking-wider mb-2" data-i18n="verify.badge">Step-by-Step Verification</span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight">
+              <span data-i18n="verify.headingPrefix">How to Verify</span>
+              <span class="font-serif italic font-normal text-nyc-lime" data-i18n="verify.headingAccent">with Not Your College.</span>
+            </h2>
+            <p class="mt-2 text-xs sm:text-sm text-nyc-cream/80 max-w-2xl" data-i18n="verify.subtitle">
+              Linking your Discord account with your notyourcollege.com profile unlocks full server access, gives you the Not Your Pal role, and automatically creates your showcase card in #profiles.
+            </p>
+          </div>
+          <a id="verify-open-channel" href="#" target="_blank" rel="noopener noreferrer" class="self-start md:self-auto px-4 py-2.5 rounded-xl bg-nyc-lime text-nyc-forest hover:bg-nyc-yellow font-bold text-xs sm:text-sm transition shrink-0">
+            <span data-i18n="verify.openBtn">Open #verification ↗</span>
+          </a>
+        </div>
+
+        <!-- 4 Steps -->
+        <div id="verify-steps-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+        <!-- Verification screenshot + demo video -->
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-6 items-start">
+          <div class="lg:col-span-2 reveal space-y-2 min-w-0">
+            <div class="text-xs font-mono uppercase tracking-wider text-nyc-lime" data-i18n="verify.shotLabel">What you'll see in #verification</div>
+            <figure class="shot mock max-w-sm mx-auto lg:mx-0" aria-label="Preview of the NYC Server Verification message">
+              <div class="mock-head"><span class="mock-avatar" aria-hidden="true"><img src="assets/mr-bot-avatar.png" alt="" width="34" height="34" /></span><span class="mock-name">Mr. Bot</span><span class="mock-tag">BOT</span><span class="mock-time">Pinned</span></div>
+              <div class="mock-embed">
+                <div class="mock-title">NYC Server Verification</div>
+                <div class="mb mb--verify" aria-hidden="true">
+                  <svg class="mb-deco" style="--x:6%;--y:20%;--w:20%" viewBox="0 0 100 110"><path d="M50 6 L90 20 V52 C90 78 72 96 50 104 C28 96 10 78 10 52 V20 Z" fill="#1C9C57" stroke="#C9E265" stroke-width="5"/><path d="M32 55 L45 68 L70 40" fill="none" stroke="#F7F7F2" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <svg class="mb-deco mb-deco--float" style="--x:76%;--y:22%;--w:18%" viewBox="0 0 100 100"><circle cx="32" cy="50" r="20" fill="none" stroke="#EBD400" stroke-width="10"/><path d="M52 50 H90 M76 50 V66 M88 50 V62" stroke="#EBD400" stroke-width="10" stroke-linecap="round"/></svg>
+                  <div class="mb-center"><div class="mb-kicker">VERIFY TO UNLOCK</div><div class="mb-head">WELCOME<br><em>to NYC</em></div></div>
+                </div>
+                <div class="mock-h">How to verify</div>
+                <ol class="mock-steps">
+                  <li>Click <b>Verify with NYC</b>.</li>
+                  <li>Sign in to your notyourcollege.com account.</li>
+                  <li>Confirm the connection with Discord.</li>
+                  <li>Your roles update automatically.</li>
+                </ol>
+              </div>
+              <div class="mock-btns"><span class="mock-btn mock-btn--green">🛡️ Verify with NYC</span><span class="mock-btn mock-btn--blurple">🎫 Verification Support</span></div>
+            </figure>
+          </div>
+          <div class="lg:col-span-3 reveal reveal-d1 space-y-2 min-w-0">
+            <div class="text-xs font-mono uppercase tracking-wider text-nyc-lime" data-i18n="verify.videoLabel">Watch the full flow (25 sec)</div>
+            <div id="verify-flow" class="vf" role="group" aria-label="Animated walkthrough of the verification flow">
+              <div class="vf-window">
+                <div class="vf-chrome" aria-hidden="true">
+                  <span class="vf-dots"><i></i><i></i><i></i></span>
+                  <span class="vf-url" id="vf-url">discord.com · #verification</span>
+                </div>
+                <div class="vf-stage" id="vf-stage" aria-hidden="true">
+                  <!-- Scene 1: Discord -->
+                  <div class="vf-scene is-active" data-url="discord.com · #verification">
+                    <div class="vf-discord">
+                      <div class="vf-side"><b>NYC</b><span># rules</span><span class="on"># verification</span><span># how-to-verify</span><span># get-your-roles</span></div>
+                      <div class="vf-chat">
+                        <div class="vf-embed"><div class="vf-embed-t">NYC Server Verification</div><div class="vf-lines"><i style="width:92%"></i><i style="width:78%"></i><i style="width:64%"></i></div></div>
+                        <div class="vf-row"><span class="vf-btn vf-btn--green vf-target">🛡️ Verify with NYC</span><span class="vf-btn vf-btn--blurple">🎫 Support</span></div>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Scene 2: Mr. Bot's private reply -->
+                  <div class="vf-scene" data-url="discord.com · #verification">
+                    <div class="vf-dm">
+                      <div class="vf-dm-head"><span class="vf-dm-av">🤖</span><b>Mr. Bot</b><span class="vf-dm-only">Only you can see this</span></div>
+                      <div class="vf-embed"><div class="vf-embed-t">Account Verification</div><div class="vf-dm-text">Click the button below to link your notyourcollege.com account.</div></div>
+                      <div class="vf-row"><span class="vf-btn vf-btn--ghost vf-target">Verify Account ↗</span></div>
+                    </div>
+                  </div>
+                  <!-- Scene 3: Sign in on the website -->
+                  <div class="vf-scene" data-url="notyourcollege.com/verify">
+                    <div class="vf-card">
+                      <div class="vf-logo nyc-brand-logo"></div>
+                      <div class="vf-card-t">Sign in to link Discord</div>
+                      <label class="vf-field"><small>Email</small><span><span id="vf-typed"></span><i class="vf-caret"></i></span></label>
+                      <label class="vf-field"><small>Password</small><span class="vf-pass">••••••••••</span></label>
+                      <span class="vf-btn vf-btn--forest vf-wide vf-target">Verify with NYC →</span>
+                    </div>
+                  </div>
+                  <!-- Scene 4: Success -->
+                  <div class="vf-scene" data-url="discord.com · #verification">
+                    <div class="vf-done">
+                      <span class="vf-check"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                      <div class="vf-done-t">Verification complete</div>
+                      <div class="vf-chips"><span style="--d:0">✓ Verified</span><span style="--d:1">Member</span></div>
+                      <div class="vf-done-s">🪪 Your card is live in #profiles</div>
+                      <span class="vf-btn vf-btn--green vf-back">Return to Discord</span>
+                    </div>
+                  </div>
+                  <span class="vf-cursor" id="vf-cursor"><svg viewBox="0 0 24 24"><path d="M4 3l15 7-6.5 1.8L10 18z" fill="#fff" stroke="#111915" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+                </div>
+              </div>
+              <div class="vf-controls">
+                <button type="button" class="vf-play" id="vf-toggle" aria-label="Pause walkthrough">❚❚</button>
+                <div class="vf-steps" id="vf-steps">
+                  <button type="button" class="vf-step is-active" data-step="0"><span>1</span> Click Verify</button>
+                  <button type="button" class="vf-step" data-step="1"><span>2</span> Open link</button>
+                  <button type="button" class="vf-step" data-step="2"><span>3</span> Sign in</button>
+                  <button type="button" class="vf-step" data-step="3"><span>4</span> Done</button>
+                </div>
+              </div>
+              <p class="sr-only" id="vf-live" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Auto Profile Perk + Support Callout -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+          <div class="p-4 rounded-2xl bg-nyc-forestDark/70 border border-white/10 flex items-start gap-3">
+            <span class="text-xl shrink-0">🪪</span>
+            <div class="space-y-1">
+              <div class="font-bold text-sm text-nyc-lime" data-i18n="verify.perkTitle">Automatic #profiles Card</div>
+              <p class="text-xs text-nyc-cream/80 leading-relaxed" data-i18n="verify.perkDesc">
+                Once verified, Mr. Bot automatically generates your personal card in #profiles where you can edit your bio, tags, banner, and GitHub/Instagram links.
+              </p>
+            </div>
+          </div>
+          <div class="p-4 rounded-2xl bg-nyc-forestDark/70 border border-white/10 flex items-start gap-3">
+            <span class="text-xl shrink-0">🛟</span>
+            <div class="space-y-1">
+              <div class="font-bold text-sm text-nyc-yellow" data-i18n="verify.helpTitle">Stuck during verification?</div>
+              <p class="text-xs text-nyc-cream/80 leading-relaxed" data-i18n="verify.helpDesc">
+                Check the visual guide in #how-to-verify or click the "Verification Support" button inside #verification to reach our moderation team.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. WHICH CHANNEL SHOULD I USE? FINDER -->
+    <section id="finder" class="scroll-mt-24 space-y-6">
+      <div class="reveal">
+        <span class="inline-block px-3 py-1 rounded-full bg-nyc-lime/50 text-nyc-forest text-xs font-mono font-semibold uppercase tracking-wider mb-2" data-i18n="finder.badge">Smart Routing</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-nyc-forest tracking-tight">
+          <span data-i18n="finder.headingPrefix">Which channel</span>
+          <span class="font-serif italic font-normal text-nyc-forestLight" data-i18n="finder.headingAccent">should I use?</span>
+        </h2>
+        <p class="mt-2 text-sm sm:text-base text-nyc-muted max-w-2xl" data-i18n="finder.subtitle">
+          Pick what you want to do right now and we'll point you straight to the right place.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Intent Buttons -->
+        <div id="finder-intents" class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5"></div>
+        <!-- Recommendation Card -->
+        <div id="finder-result" class="lg:col-span-7 bg-white border border-nyc-border rounded-3xl p-6 sm:p-8 shadow-sm space-y-5"></div>
+      </div>
+    </section>
+
+    <!-- 5. INTERACTIVE CHANNEL DIRECTORY -->
+    <section id="directory" class="scroll-mt-24 space-y-6">
+      <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-nyc-lime/50 text-nyc-forest text-xs font-mono font-semibold uppercase tracking-wider mb-2" data-i18n="directory.badge">Channel Directory</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-nyc-forest tracking-tight">
+            <span data-i18n="directory.headingPrefix">All 39 Channels</span>
+            <span class="font-serif italic font-normal text-nyc-forestLight" data-i18n="directory.headingAccent">across 9 categories.</span>
+          </h2>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="expand-all-btn" type="button" class="px-3.5 py-2 rounded-xl bg-white border border-nyc-border hover:border-nyc-forest text-xs font-semibold text-nyc-forest transition" data-i18n="directory.expandAll">Expand All</button>
+          <button id="collapse-all-btn" type="button" class="px-3.5 py-2 rounded-xl bg-white border border-nyc-border hover:border-nyc-forest text-xs font-semibold text-nyc-forest transition" data-i18n="directory.collapseAll">Collapse All</button>
+        </div>
+      </div>
+
+      <!-- Sticky Search & Filter Bar -->
+      <div class="sticky top-20 z-30 bg-nyc-cream/95 backdrop-blur-md border border-nyc-border rounded-3xl p-4 shadow-md space-y-3">
+        <div class="flex flex-col md:flex-row gap-3">
+          <!-- Search Input -->
+          <div class="relative flex-1">
+            <input id="channel-search" type="text" placeholder="Search channels, topics, or keywords (e.g., projects, react, support)..." class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-white border border-nyc-border text-sm text-nyc-ink focus:outline-none focus:border-nyc-forest" />
+            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-nyc-muted">🔍</span>
+          </div>
+
+          <!-- Category Dropdown -->
+          <select id="category-filter" class="md:w-64 px-4 py-2.5 rounded-2xl bg-white border border-nyc-border text-sm font-medium text-nyc-ink focus:outline-none focus:border-nyc-forest"></select>
+
+          <!-- Clear Filters -->
+          <button id="clear-filters-btn" type="button" class="hidden px-4 py-2.5 rounded-2xl bg-nyc-coral/10 text-nyc-coral hover:bg-nyc-coral hover:text-white text-xs font-bold transition shrink-0" data-i18n="directory.resetBtn">Reset</button>
+        </div>
+
+        <!-- Access & Channel Type Filter Pills -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <div class="flex flex-wrap items-center gap-1.5" id="access-filter-pills"></div>
+          <div class="flex flex-wrap items-center gap-1.5" id="type-filter-pills"></div>
+        </div>
+
+        <div id="results-count" class="text-xs font-mono text-nyc-muted"></div>
+      </div>
+
+      <!-- Channels List Container -->
+      <div id="directory-container" class="space-y-5"></div>
+
+      <!-- Empty State -->
+      <div id="directory-empty" class="hidden text-center py-14 px-6 bg-white border border-nyc-border rounded-3xl space-y-3">
+        <div class="text-3xl">🧭</div>
+        <h3 class="font-bold text-lg text-nyc-forest" data-i18n="directory.emptyTitle">No matching channels found</h3>
+        <p class="text-sm text-nyc-muted max-w-md mx-auto" data-i18n="directory.emptyDesc">Try a different keyword or reset your filters to view all 39 channels.</p>
+        <button id="empty-reset-btn" type="button" class="px-5 py-2.5 rounded-xl bg-nyc-forest text-white text-xs font-bold hover:bg-nyc-forestLight transition" data-i18n="directory.resetBtn">Reset Filters</button>
+      </div>
+    </section>
+
+    <!-- 6. ROLES, STAFF HIERARCHY & DEPARTMENTS -->
+    <section id="roles" class="scroll-mt-24 space-y-6">
+      <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-nyc-lime/50 text-nyc-forest text-xs font-mono font-semibold uppercase tracking-wider mb-2" data-i18n="roles.badge">Roles & Hierarchy</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-nyc-forest tracking-tight">
+            <span data-i18n="roles.headingPrefix">Roles, Staff &amp;</span>
+            <span class="font-serif italic font-normal text-nyc-forestLight" data-i18n="roles.headingAccent">departments explained.</span>
+          </h2>
+          <p class="mt-2 text-sm sm:text-base text-nyc-muted max-w-2xl" data-i18n="roles.subtitle">
+            Every role in Not Your College—from executive leadership and separated departments to Tech Lab tracks, college stages, and ping roles.
+          </p>
+        </div>
+      </div>
+
+      <!-- Role Filter Pills -->
+      <div id="role-filter-pills" class="flex flex-wrap gap-2"></div>
+
+      <!-- Roles Content -->
+      <div class="collapsible" style="--collapsed: 560px">
+        <div class="collapsible-body"><div id="roles-container" class="space-y-8"></div></div>
+        <button type="button" class="collapsible-toggle" aria-expanded="false">
+          <span class="when-collapsed" data-i18n="more.showMore">Show more ↓</span><span class="when-expanded" data-i18n="more.showLess">Show less ↑</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 7. MR. BOT COMMANDS & LIVE TYPING SIMULATOR -->
+    <section id="commands" class="scroll-mt-24 space-y-6">
+      <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-nyc-lime/50 text-nyc-forest text-xs font-mono font-semibold uppercase tracking-wider mb-2" data-i18n="commands.badge">Mr. Bot Commands</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-nyc-forest tracking-tight">
+            <span data-i18n="commands.headingPrefix">Bot Commands</span>
+            <span class="font-serif italic font-normal text-nyc-forestLight" data-i18n="commands.headingAccent">&amp; live preview.</span>
+          </h2>
+          <p class="mt-2 text-sm sm:text-base text-nyc-muted max-w-2xl" data-i18n="commands.subtitle">
+            Use Slash Commands (/) for interactive Discord menus or Prefix Commands (!) in #bot-terminal. Click "Try Demo" on any command below to watch how it works.
+          </p>
+        </div>
+
+        <!-- Syntax Quick Pills -->
+        <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+          <span class="px-3 py-1.5 rounded-xl bg-white border border-nyc-border text-nyc-forest shadow-sm">
+            Slash: <strong class="text-nyc-emerald">/command</strong>
+          </span>
+          <span class="px-3 py-1.5 rounded-xl bg-white border border-nyc-border text-nyc-forest shadow-sm">
+            Prefix: <strong class="text-nyc-emerald">!command</strong>
+          </span>
+        </div>
+      </div>
+
+      <!-- Interactive Discord Typing Simulator -->
+      <div class="bg-[#111915] text-nyc-cream rounded-3xl border border-nyc-forestLight/60 shadow-xl overflow-hidden">
+        <!-- Simulator Top Bar -->
+        <div class="px-5 py-3.5 bg-nyc-forestDark/90 border-b border-white/10 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-nyc-coral"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-nyc-yellow"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-nyc-emerald"></span>
+            <span id="demo-channel-label" class="ml-2 font-mono text-xs sm:text-sm text-nyc-cream/90"># ☄️ | bot-terminal</span>
+            <span class="hidden sm:inline-block text-[11px] font-mono px-2 py-0.5 rounded-full bg-nyc-lime/15 text-nyc-lime" data-i18n="commands.liveBadge">Live Preview</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="demo-replay-btn" type="button" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold text-nyc-cream transition flex items-center gap-1.5">
+              <span>↻</span>
+              <span data-i18n="commands.replayBtn">Replay</span>
+            </button>
+            <button id="demo-cycle-btn" type="button" class="px-3 py-1 rounded-lg bg-nyc-lime text-nyc-forest hover:bg-nyc-yellow text-xs font-bold transition">
+              <span data-i18n="commands.nextDemoBtn">Next Demo →</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Simulated Chat Feed -->
+        <div class="p-5 sm:p-6 space-y-4 min-h-[250px] flex flex-col justify-between">
+          <div id="demo-chat-feed" class="space-y-4"></div>
+
+          <!-- Simulated Discord Message Input Bar -->
+          <div class="pt-2">
+            <div id="demo-suggest" class="hidden mb-2 rounded-xl bg-[#121214] border border-white/10 overflow-hidden" aria-hidden="true"></div>
+            <div class="rounded-2xl bg-[#1A2620] border border-white/10 px-4 py-3 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5 min-w-0 font-mono text-xs sm:text-sm">
+                <span class="w-6 h-6 rounded-full bg-white/10 text-nyc-cream/70 flex items-center justify-center shrink-0 text-xs font-bold">+</span>
+                <div class="truncate">
+                  <span id="demo-typed-text" class="text-nyc-lime font-semibold"></span><span id="demo-caret" class="typing-caret"></span>
+                  <span id="demo-placeholder" class="hidden text-nyc-cream/40">Message #bot-terminal</span>
+                </div>
+              </div>
+              <span class="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-nyc-emerald/20 text-nyc-lime border border-nyc-lime/30 shrink-0">Enter ↵</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Command Category Filter Pills -->
+      <div id="command-filter-pills" class="flex flex-wrap gap-2"></div>
+
+      <!-- Commands Directory Container -->
+      <div id="commands-container" class="space-y-6"></div>
+    </section>
+
+    <!-- 8. BEYOND SIGMA — perks for enrolled course students -->
+    <section id="beyond-sigma" class="scroll-mt-24 space-y-6">
+      <div class="reveal">
+        <span class="inline-block px-3 py-1 rounded-full bg-nyc-lime/50 text-nyc-forest text-xs font-mono font-semibold uppercase tracking-wider mb-2" data-i18n="beyondSigma.badge">Beyond Sigma</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-nyc-forest tracking-tight">
+          <span data-i18n="beyondSigma.headingPrefix">Part of the</span>
+          <span class="font-serif italic font-normal text-nyc-forestLight" data-i18n="beyondSigma.headingAccent">Beyond Sigma course?</span>
+        </h2>
+        <p class="mt-2 text-sm sm:text-base text-nyc-muted max-w-3xl" data-i18n="beyondSigma.subtitle">Get access to things such as the Beyond Sigma Ticket, dedicated channels and events.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="reveal bg-white border border-nyc-border rounded-2xl p-5 shadow-sm space-y-2">
+          <span class="w-10 h-10 rounded-xl flex items-center justify-center text-lg bg-nyc-forest" aria-hidden="true">🎫</span>
+          <div class="font-bold text-nyc-forest" data-i18n="beyondSigma.ticketTitle">Beyond Sigma Ticket</div>
+          <p class="text-sm text-nyc-muted" data-i18n="beyondSigma.ticketDesc">A private support ticket just for course students, for anything about Beyond Sigma.</p>
+        </div>
+        <div class="reveal reveal-d1 bg-white border border-nyc-border rounded-2xl p-5 shadow-sm space-y-2">
+          <span class="w-10 h-10 rounded-xl flex items-center justify-center text-lg bg-nyc-forest" aria-hidden="true">🌟</span>
+          <div class="font-bold text-nyc-forest" data-i18n="beyondSigma.channelsTitle">Dedicated channels</div>
+          <p class="text-sm text-nyc-muted" data-i18n="beyondSigma.channelsDesc">Course announcements, course chat, team finding and voice rooms for you and your squad.</p>
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            <span class="px-2 py-0.5 rounded-md bg-nyc-lime/40 text-nyc-forest text-xs font-mono">#course-announcement</span>
+            <span class="px-2 py-0.5 rounded-md bg-nyc-lime/40 text-nyc-forest text-xs font-mono">#course-chat</span>
+            <span class="px-2 py-0.5 rounded-md bg-nyc-lime/40 text-nyc-forest text-xs font-mono">#find-teams</span>
+            <span class="px-2 py-0.5 rounded-md bg-nyc-lime/40 text-nyc-forest text-xs font-mono">#teams-hub</span>
+          </div>
+        </div>
+        <div class="reveal reveal-d2 bg-white border border-nyc-border rounded-2xl p-5 shadow-sm space-y-2">
+          <span class="w-10 h-10 rounded-xl flex items-center justify-center text-lg bg-nyc-forest" aria-hidden="true">🎙️</span>
+          <div class="font-bold text-nyc-forest" data-i18n="beyondSigma.eventsTitle">Events</div>
+          <p class="text-sm text-nyc-muted" data-i18n="beyondSigma.eventsDesc">Live Stage sessions in Events Beyond Sigma, just for course students and mentors.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. MEET THE TEAM — flip-able staff ID cards -->
+    <section id="team" class="scroll-mt-24 space-y-6">
+      <div class="reveal">
+        <span class="inline-block px-3 py-1 rounded-full bg-nyc-lime/50 text-nyc-forest text-xs font-mono font-semibold uppercase tracking-wider mb-2" data-i18n="team.badge">Meet the Team</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-nyc-forest tracking-tight">
+          <span data-i18n="team.headingPrefix">The people behind</span>
+          <span class="font-serif italic font-normal text-nyc-forestLight" data-i18n="team.headingAccent">NYC.</span>
+        </h2>
+        <p class="mt-2 text-sm sm:text-base text-nyc-muted max-w-3xl" data-i18n="team.subtitle">Our staff keep the server running: managing the community, moderating, mentoring and hosting events. Click a card to flip it and see how to reach them.</p>
+      </div>
+      <div class="reveal flex flex-wrap gap-2" role="group" aria-label="Filter staff by department">
+          <button type="button" class="sc-chip" data-staff-filter="all" aria-pressed="true"><span data-i18n="team.filterAll">All</span> <span class="sc-count"></span></button>
+          <button type="button" class="sc-chip" data-staff-filter="executive" aria-pressed="false"><span class="sc-dot" style="background:linear-gradient(135deg, #7C3AED, #4C1D95)" aria-hidden="true"></span>Executive <span class="sc-count"></span></button>
+          <button type="button" class="sc-chip" data-staff-filter="moderation" aria-pressed="false"><span class="sc-dot" style="background:linear-gradient(135deg, #DC2626, #7F1D1D)" aria-hidden="true"></span>Moderation <span class="sc-count"></span></button>
+          <button type="button" class="sc-chip" data-staff-filter="mentorship" aria-pressed="false"><span class="sc-dot" style="background:linear-gradient(135deg, #2563EB, #1E3A8A)" aria-hidden="true"></span>Mentorship <span class="sc-count"></span></button>
+          <button type="button" class="sc-chip" data-staff-filter="event" aria-pressed="false"><span class="sc-dot" style="background:linear-gradient(135deg, #15803D, #14532D)" aria-hidden="true"></span>Event <span class="sc-count"></span></button>
+      </div>
+      <div id="staff-carousel" class="staff-carousel-wrap"></div>
+      <p class="text-center text-xs font-mono text-nyc-muted" data-i18n="team.flipHint">Drag or scroll to spin · Click the front card to flip it.</p>
+    </section>
+
+    <!-- 10. YOUTUBE UPDATES — fresh content -->
+    <section id="youtube" class="scroll-mt-24 space-y-6">
+      <div class="reveal">
+        <span class="inline-block px-3 py-1 rounded-full bg-nyc-lime/50 text-nyc-forest text-xs font-mono font-semibold uppercase tracking-wider mb-2" data-i18n="youtube.badge">YouTube Updates</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-nyc-forest tracking-tight">
+          <span data-i18n="youtube.headingPrefix">Never miss a</span>
+          <span class="font-serif italic font-normal text-nyc-forestLight" data-i18n="youtube.headingAccent">new video.</span>
+        </h2>
+        <p class="mt-2 text-sm sm:text-base text-nyc-muted max-w-3xl" data-i18n="youtube.subtitle">Every time Not Your College uploads, Mr. Bot posts the video in the server and pings the @YouTube Ping role.</p>
+      </div>
+
+      <ol class="reveal grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <li class="bg-white border border-nyc-border rounded-2xl p-4 shadow-sm flex items-start gap-3">
+          <span class="font-mono font-bold text-nyc-forestLight">01</span>
+          <span class="text-sm text-nyc-forest" data-i18n="youtube.step1">Pick the YouTube Ping role to get notified.</span>
+        </li>
+        <li class="bg-white border border-nyc-border rounded-2xl p-4 shadow-sm flex items-start gap-3">
+          <span class="font-mono font-bold text-nyc-forestLight">02</span>
+          <span class="text-sm text-nyc-forest" data-i18n="youtube.step2">Click Watch Now to open the video.</span>
+        </li>
+        <li class="bg-white border border-nyc-border rounded-2xl p-4 shadow-sm flex items-start gap-3">
+          <span class="font-mono font-bold text-nyc-forestLight">03</span>
+          <span class="text-sm text-nyc-forest" data-i18n="youtube.step3">Click Open Channel to browse every Not Your College video.</span>
+        </li>
+      </ol>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-3xl mx-auto">
+        <div class="reveal reveal-d1"><figure class="shot mock" aria-label="Preview of a Mr. Bot YouTube update: Opportunities Are Everywhere. Most Students Miss Them">
+            <div class="mock-head"><span class="mock-avatar" aria-hidden="true"><img src="assets/mr-bot-avatar.png" alt="" width="34" height="34" /></span><span class="mock-name">Mr. Bot</span><span class="mock-tag">BOT</span><span class="mock-time">13/10/2026 18:53</span></div>
+            <div class="mock-embed">
+              <div class="mb mb--yt1" aria-hidden="true">
+                <span class="mb-chip">DAY 1 OF 7</span>
+                <div class="mb-center mb-center--left"><div class="mb-head mb-head--sm">SPOT THE<br><span class="mb-accent">OPPORTUNITY</span></div></div>
+                <svg class="mb-deco" style="--x:66%;--y:26%;--w:28%" viewBox="0 0 100 100"><circle cx="42" cy="42" r="26" fill="none" stroke="#5EE6C8" stroke-width="9"/><circle cx="42" cy="42" r="15" fill="#5EE6C8" opacity=".18"/><path d="M62 62 L88 88" stroke="#5EE6C8" stroke-width="12" stroke-linecap="round"/><path d="M30 34 a14 14 0 0 1 12 -8" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/></svg>
+                <span class="mb-play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
+              </div>
+              <div class="mock-link">Opportunities Are Everywhere. Most Students Miss Them</div>
+              <div class="mock-quote"><span class="mock-role">@YouTube Ping</span> New video is live ⚡</div>
+              <div class="mock-text"><b>On Channel:</b> <span class="mock-link-inline">Not Your College</span></div>
+            </div>
+            <div class="mock-btns"><span class="mock-btn mock-btn--ghost">Watch Now ↗</span><span class="mock-btn mock-btn--ghost">Open Channel ↗</span></div>
+          </figure></div>
+        <div class="reveal reveal-d2"><figure class="shot mock" aria-label="Preview of a Mr. Bot YouTube update: I Built the App I Wish I Had in 1st Year">
+            <div class="mock-head"><span class="mock-avatar" aria-hidden="true"><img src="assets/mr-bot-avatar.png" alt="" width="34" height="34" /></span><span class="mock-name">Mr. Bot</span><span class="mock-tag">BOT</span><span class="mock-time">Yesterday at 19:38</span></div>
+            <div class="mock-embed">
+              <div class="mb mb--yt2" aria-hidden="true">
+                <span class="mb-chip mb-chip--dark">BUILT IN 2 HRS</span>
+                <div class="mb-center mb-center--left"><div class="mb-head mb-head--sm">1ST SEM<br><span class="mb-accent mb-accent--dark">EXAM HACK</span></div></div>
+                <svg class="mb-deco" style="--x:68%;--y:14%;--w:22%" viewBox="0 0 60 110"><rect x="4" y="4" width="52" height="102" rx="10" fill="#1A1206"/><rect x="9" y="12" width="42" height="86" rx="5" fill="#FFF7EC"/><rect x="14" y="20" width="16" height="16" rx="4" fill="#FF7A1A"/><rect x="14" y="44" width="32" height="5" rx="2.5" fill="#F2D3B3"/><rect x="14" y="54" width="26" height="5" rx="2.5" fill="#F2D3B3"/><rect x="14" y="64" width="30" height="5" rx="2.5" fill="#F2D3B3"/><rect x="14" y="82" width="32" height="9" rx="4.5" fill="#FF7A1A"/></svg>
+                <span class="mb-play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
+              </div>
+              <div class="mock-link">I Built the App I Wish I Had in 1st Year</div>
+              <div class="mock-quote"><span class="mock-role">@YouTube Ping</span> New video is live ⚡</div>
+              <div class="mock-text"><b>On Channel:</b> <span class="mock-link-inline">Not Your College</span></div>
+            </div>
+            <div class="mock-btns"><span class="mock-btn mock-btn--ghost">Watch Now ↗</span><span class="mock-btn mock-btn--ghost">Open Channel ↗</span></div>
+          </figure></div>
+      </div>
+
+      <!-- Animated thumbnail reel (rendered by initYouTubeReel in script.js) -->
+      <div class="reveal space-y-3">
+        <div class="flex items-baseline justify-between gap-3 flex-wrap">
+          <h3 class="font-bold text-nyc-forest" data-i18n="youtube.reelTitle">Fresh from the channel</h3>
+          <span class="text-xs font-mono text-nyc-muted hidden sm:inline" data-i18n="youtube.reelHint">Hover to pause · click a thumbnail to watch</span>
+        </div>
+        <div class="ytr" id="yt-reel" aria-label="Recent Not Your College videos"></div>
+        <div class="text-center">
+          <a href="https://www.youtube.com/@notyourcollege" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-nyc-forest text-white hover:bg-nyc-forestLight font-bold text-sm shadow-md transition">
+            <span data-i18n="youtube.reelCta">Open the YouTube channel</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. WHAT IS DISCORD — basics for newcomers -->
+    <section id="about-discord" class="scroll-mt-24 space-y-6">
+      <div class="reveal">
+        <span class="inline-block px-3 py-1 rounded-full bg-nyc-lime/50 text-nyc-forest text-xs font-mono font-semibold uppercase tracking-wider mb-2" data-i18n="discord.badge">New to Discord?</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-nyc-forest tracking-tight">
+          <span data-i18n="discord.headingPrefix">What is Discord &amp;</span>
+          <span class="font-serif italic font-normal text-nyc-forestLight" data-i18n="discord.headingAccent">why we use it.</span>
+        </h2>
+        <p class="mt-2 text-sm sm:text-base text-nyc-muted max-w-3xl" data-i18n="discord.subtitle">Discord is a free app for text, voice and video chat, organised into communities called servers. It started with gamers, and today study groups, developer communities and creators use it to learn and build together. It works in your browser, on desktop, and on Android and iOS.</p>
+      </div>
+
+      <div class="collapsible" style="--collapsed: 330px">
+        <div class="collapsible-body">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="bg-white border border-nyc-border rounded-2xl p-5 shadow-sm space-y-2">
+          <div class="h-8 flex items-center"><span class="text-2xl" aria-hidden="true">💬</span></div>
+          <h3 class="font-bold text-nyc-forest" data-i18n="discord.uc1Title">Topic-based text channels</h3>
+          <p class="text-sm text-nyc-muted" data-i18n="discord.uc1Desc">Each server is split into channels by topic, so doubts, resources and memes never get mixed up. Threads keep side discussions tidy.</p>
+        </div>
+        <div class="bg-white border border-nyc-border rounded-2xl p-5 shadow-sm space-y-2">
+          <div class="h-8 flex items-center"><span class="text-2xl" aria-hidden="true">🎙️</span></div>
+          <h3 class="font-bold text-nyc-forest" data-i18n="discord.uc2Title">Voice &amp; video rooms</h3>
+          <p class="text-sm text-nyc-muted" data-i18n="discord.uc2Desc">Drop into a voice channel any time — no call links or invites needed. Great for study sessions, mock interviews and late-night co-working.</p>
+        </div>
+        <div class="bg-white border border-nyc-border rounded-2xl p-5 shadow-sm space-y-2">
+          <div class="h-8 flex items-center"><span class="text-2xl" aria-hidden="true">🖥️</span></div>
+          <h3 class="font-bold text-nyc-forest" data-i18n="discord.uc3Title">Screen share &amp; live coding</h3>
+          <p class="text-sm text-nyc-muted" data-i18n="discord.uc3Desc">Share your screen to debug code together, walk through a project or get feedback on a design in real time.</p>
+        </div>
+        <div class="bg-white border border-nyc-border rounded-2xl p-5 shadow-sm space-y-2">
+          <div class="h-8 flex items-center"><span class="text-2xl" aria-hidden="true">📅</span></div>
+          <h3 class="font-bold text-nyc-forest" data-i18n="discord.uc4Title">Events &amp; live sessions</h3>
+          <p class="text-sm text-nyc-muted" data-i18n="discord.uc4Desc">Servers schedule events and host talks, AMAs and workshops that members can join live.</p>
+        </div>
+        <div class="bg-white border border-nyc-border rounded-2xl p-5 shadow-sm space-y-2">
+          <div class="h-8 flex items-center"><img src="assets/mr-bot-avatar.png" alt="" width="32" height="32" class="w-8 h-8 rounded-full bg-white border border-nyc-lime" /></div>
+          <h3 class="font-bold text-nyc-forest" data-i18n="discord.uc5Title">Bots &amp; automation</h3>
+          <p class="text-sm text-nyc-muted" data-i18n="discord.uc5Desc">Bots like Mr. Bot handle verification, XP, profiles, teams and commands, so the community runs smoothly 24/7.</p>
+        </div>
+        <div class="bg-white border border-nyc-border rounded-2xl p-5 shadow-sm space-y-2">
+          <div class="h-8 flex items-center"><span class="text-2xl" aria-hidden="true">🏷️</span></div>
+          <h3 class="font-bold text-nyc-forest" data-i18n="discord.uc6Title">Roles &amp; community</h3>
+          <p class="text-sm text-nyc-muted" data-i18n="discord.uc6Desc">Roles show your skills and interests, unlock the right channels and help you find people working on the same things.</p>
+        </div>
+      </div>
+        </div>
+        <button type="button" class="collapsible-toggle" aria-expanded="false">
+          <span class="when-collapsed" data-i18n="more.showMore">Show more ↓</span><span class="when-expanded" data-i18n="more.showLess">Show less ↑</span>
+        </button>
+      </div>
+
+      <div class="bg-nyc-forest text-nyc-cream rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-5">
+        <div class="space-y-2 max-w-3xl">
+          <h3 class="text-xl font-bold text-white" data-i18n="discord.nycTitle">How Not Your College uses Discord</h3>
+          <p class="text-sm text-nyc-cream/80" data-i18n="discord.nycDesc">Our server is where 15,000+ learners meet: ask doubts in Tech Lab tracks, form squads for projects and hackathons, join voice study rooms and connect with mentors. Your notyourcollege.com account links to Discord, so your progress follows you.</p>
+        </div>
+        <a href="https://notyourcollege.com/" target="_blank" rel="noopener noreferrer" class="self-start md:self-auto shrink-0 px-5 py-2.5 rounded-xl bg-nyc-lime text-nyc-forest hover:bg-nyc-yellow font-bold text-sm transition inline-flex items-center gap-2">
+          <span data-i18n="discord.nycCta">Visit notyourcollege.com</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 12. SUPPORT CENTER -->
+    <section id="support" class="scroll-mt-24 space-y-6">
+      <div class="reveal">
+        <span class="inline-block px-3 py-1 rounded-full bg-nyc-lime/50 text-nyc-forest text-xs font-mono font-semibold uppercase tracking-wider mb-2" data-i18n="support.badge">Support Center</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-nyc-forest tracking-tight">
+          <span data-i18n="support.headingPrefix">Need help?</span>
+          <span class="font-serif italic font-normal text-nyc-forestLight" data-i18n="support.headingAccent">Open a ticket.</span>
+        </h2>
+        <p class="mt-2 text-sm sm:text-base text-nyc-muted max-w-3xl" data-i18n="support.subtitle">Mr. Bot's Support Center lets you open a private ticket with the NYC Team. Pick the button that matches your issue.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+        <div class="reveal"><figure class="shot mock max-w-sm mx-auto" aria-label="Preview of the Mr. Bot Support Center message">
+            <div class="mock-head"><span class="mock-avatar" aria-hidden="true"><img src="assets/mr-bot-avatar.png" alt="" width="34" height="34" /></span><span class="mock-name">Mr. Bot</span><span class="mock-tag">BOT</span><span class="mock-time">Pinned</span></div>
+            <div class="mock-embed">
+              <div class="mb mb--support" aria-hidden="true">
+                <span class="mb-bubble" style="--x:7%;--y:14%;--r:-5deg">role missing?</span>
+                <span class="mb-bubble mb-bubble--lime" style="--x:66%;--y:12%;--r:4deg">can't verify 😵</span>
+                <span class="mb-bubble" style="--x:66%;--y:70%;--r:-3deg">report a bug</span>
+                <svg class="mb-deco" style="--x:7%;--y:52%;--w:18%" viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" fill="none" stroke="#F7F7F2" stroke-width="16"/><circle cx="50" cy="50" r="38" fill="none" stroke="#E05A47" stroke-width="16" stroke-dasharray="30 29.7" transform="rotate(-30 50 50)"/></svg>
+                <div class="mb-center"><div class="mb-kicker">SUPPORT CENTER</div><div class="mb-head">HOW CAN WE<br><em>help?</em></div></div>
+              </div>
+              <div class="mock-title" style="margin-top:10px">🛟 Not Your College — Support Center</div>
+              <div class="mock-sub">Pick the option that fits and click its button to open a ticket.</div>
+              <ul class="mock-list">
+                <li><b>General Ticket</b> — questions &amp; suggestions</li>
+                <li><b>Beyond Sigma</b> — help for course students</li>
+                <li><b>Report</b> — rule violations, access, appeals</li>
+              </ul>
+            </div>
+            <div class="mock-btns"><span class="mock-btn mock-btn--blurple">🎫 General Ticket</span><span class="mock-btn mock-btn--green">🌟 Beyond Sigma</span><span class="mock-btn mock-btn--red">🤝 Report</span></div>
+          </figure></div>
+        <div class="space-y-3">
+          <div class="reveal reveal-d1 bg-white border border-nyc-border rounded-2xl p-4 shadow-sm flex items-start gap-3">
+            <span class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 text-white" style="background-color: #5865F2" aria-hidden="true">🎫</span>
+            <div>
+              <div class="font-bold text-nyc-forest" data-i18n="support.opt1Title">General Ticket</div>
+              <p class="text-sm text-nyc-muted mt-0.5" data-i18n="support.opt1Desc">General server questions, suggestions, or help that doesn't fit anywhere else.</p>
+            </div>
+          </div>
+          <div class="reveal reveal-d2 bg-white border border-nyc-border rounded-2xl p-4 shadow-sm flex items-start gap-3">
+            <span class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 text-white" style="background-color: #1C9C57" aria-hidden="true">🌟</span>
+            <div>
+              <div class="font-bold text-nyc-forest" data-i18n="support.opt2Title">Beyond Sigma</div>
+              <p class="text-sm text-nyc-muted mt-0.5" data-i18n="support.opt2Desc">For Beyond Sigma course students: course doubts, course channel or role access, and anything else about the course.</p>
+            </div>
+          </div>
+          <div class="reveal reveal-d3 bg-white border border-nyc-border rounded-2xl p-4 shadow-sm flex items-start gap-3">
+            <span class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 text-white" style="background-color: #DA373C" aria-hidden="true">🤝</span>
+            <div>
+              <div class="font-bold text-nyc-forest" data-i18n="support.opt3Title">Report</div>
+              <p class="text-sm text-nyc-muted mt-0.5" data-i18n="support.opt3Desc">Rule violations, technical problems, verification issues, channel access or moderation appeals.</p>
+            </div>
+          </div>
+          <div class="reveal p-4 rounded-2xl bg-nyc-forest text-nyc-cream text-sm flex items-start gap-3">
+            <span aria-hidden="true">🙌</span>
+            <p data-i18n="support.tip">Describe your issue clearly and stay respectful. A member of the NYC Team will reply as soon as possible.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13. FAQ ACCORDION -->
+    <section id="faq" class="scroll-mt-24 space-y-6">
+      <div class="reveal">
+        <span class="inline-block px-3 py-1 rounded-full bg-nyc-lime/50 text-nyc-forest text-xs font-mono font-semibold uppercase tracking-wider mb-2" data-i18n="faq.badge">Common Questions</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-nyc-forest tracking-tight">
+          <span data-i18n="faq.headingPrefix">Frequently asked</span>
+          <span class="font-serif italic font-normal text-nyc-forestLight" data-i18n="faq.headingAccent">questions.</span>
+        </h2>
+      </div>
+
+      <div id="faq-container" class="space-y-3"></div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-nyc-forest text-nyc-cream border-t border-nyc-forestLight">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex flex-col sm:flex-row items-center gap-3 text-center sm:text-left">
+        <span class="nyc-brand-logo h-8 flex items-center"></span>
+        <span class="text-xs text-nyc-cream/70" data-i18n="footer.tagline">Not Your College — Learning beyond your syllabus.</span>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-5 text-xs sm:text-sm text-nyc-cream/80">
+        <a href="#onboarding" data-i18n="nav.startHere" class="hover:text-nyc-lime transition">Start Here</a>
+        <a href="#verify-walkthrough" data-i18n="nav.verify" class="hover:text-nyc-lime transition">Verify</a>
+        <a href="#finder" data-i18n="nav.finder" class="hover:text-nyc-lime transition">Finder</a>
+        <a href="#directory" data-i18n="nav.channels" class="hover:text-nyc-lime transition">Channels</a>
+        <a href="#roles" data-i18n="nav.roles" class="hover:text-nyc-lime transition">Roles</a>
+        <a href="#commands" data-i18n="nav.commands" class="hover:text-nyc-lime transition">Commands</a>
+        <a href="#beyond-sigma" data-i18n="footer.beyondSigma" class="hover:text-nyc-lime transition">Beyond Sigma</a>
+        <a href="#team" data-i18n="footer.team" class="hover:text-nyc-lime transition">Meet the Team</a>
+        <a href="#youtube" data-i18n="footer.youtube" class="hover:text-nyc-lime transition">YouTube Updates</a>
+        <a href="#about-discord" data-i18n="footer.aboutDiscord" class="hover:text-nyc-lime transition">What is Discord?</a>
+        <a href="#support" data-i18n="footer.support" class="hover:text-nyc-lime transition">Support</a>
+        <a href="#faq" data-i18n="nav.faq" class="hover:text-nyc-lime transition">FAQ</a>
+        <a href="https://notyourcollege.com/" target="_blank" rel="noopener noreferrer" class="font-semibold text-nyc-lime hover:text-white transition">notyourcollege.com ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-5 right-5 z-[80] translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-nyc-forest text-nyc-lime border border-nyc-lime/40 px-4 py-2.5 rounded-2xl shadow-xl text-xs sm:text-sm font-semibold flex items-center gap-2">
+    <span>✓</span>
+    <span id="toast-message">Copied!</span>
+  </div>
+
+</body>
+</html>
